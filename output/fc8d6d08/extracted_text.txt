@@ -1,0 +1,97 @@
+
+
+--- page_1.jpg ---
+
+PART - B
+Q11 OSI Model
+The OSI model stands for Open systems Interconnection model
+It has 7 layers
+1) Physical layer - transmits raw bits over cables or radio signals
+2) Data Link layer - Provides framing and MAC addressing Handles
+    error detection.
+3) Network layer - responsible for IP addressing and routing packets.
+4) Transport layer - end-to-end delivery using TCP or UDP, Flow control
+5) Session layer - manages sessions between applications.
+6) Presentation layer - data encoding, encryption, compression
+7) Application layer - interface for user apps like HTTP, FTP, DNS
+
+Encapsulation - When data travels down from Application to Physical
+each layer adds its own header. At Data Link, a trailer is
+also added. At the reciever, decapsulation occurs - each layer
+removes its header as data moves up. Example: HTTP data
+gets TCP header -> IP header -> Ethernet frame header before
+going on the wire.
+
+Q13. Error detection and correction
+CRC (Cyclic Redundancy Check):-
+Sender divides data by a generator polynomial and appends
+the remainder to the data. Reciever divides recieved data by
+same generator. If remainder is 0, no error. otherwise,
+error is detected. Example: Data = 1101011011, Generator = 10011
+Compute remainder by binary long division and append to data
+
+Hamming code:
+Adds parity bits at positions that are powers of 2 (1,2,4--).
+For 4-bit data, we need 3 parity bits => 7-bit codeword.
+Each parity bit covers specific position. Syndrome is computed
+
+--- page_2.jpg ---
+
+at rcciewer to identify and cover correct single - bit errors.
+Example : Data 1011 => Hamming code 1100101
+
+Q15 IP addressing and subnetting
+IPv4 Address Classes
+Class A : 1-126, default mask /8, for large networks (~16M hosts)
+Class B : 128-191, default mask /16, medium networks (~65K hosts)
+Class C : 192-223, default mask /24, small networks (~224 hosts)
+Private Ranges : 10.x.x.x, 172.16.x.x, 192.168.x.x
+Subnetting example : 192.168.10.0/24 into 4 subnets:
+Need 2 bits for subnet => new mask /26. (255.255.255.192)
+Subnet 1 : Network 192.168.10.0, Broadcast 192.168.10.63
+Hosts : 192.168.10.1 to 192.168 10.62.
+Subnet 2 : Network 192.168.10.64, Broadcast 192.168.10.127
+Hosts : 192.168.10.65 to 192.168.10.126
+Subnet 3 : Network 192.168.10.128, Broadcast 192.168.10.191
+Hosts : 192.168.10.129 to 192.168 10.190
+Subnet 4 : Network 192.168.10.192, Broadcast 192.168.10.255
+Hosts : 192.168.10.193 to 192.168.10.254
+Each subnet has 62 usable hosts.
+
+Q17. TCP connection and Flow control
+TCP 3-way Handshake :
+Step 1 : Client sends SYN with its initial sequence number (ISN)
+Step 2 : Server replies with SYN-ACK. ACKing client and
+sending its ISN
+Step 3 : Client sends ACK and waits in TIME-WAIT state.
+Connection Termination (4-way) :
+Active side sends FIN -> other side ACKs -> other side sends
+FIN -> active side sends ACK and waits in TIME-WAIT
+state.
+
+--- page_3.jpg ---
+
+Flow control using sliding window :
+Receiver advertises window size (rwnd) - buffer available.
+Sender cannot send more than rwnd unacknowledged bytes.
+window shrinks as data sent, grows as ACKS recieved.
+Retransmission uses RTO calculated from RTT estimates.
+Fast retransmit occurs after 3 duplicate ACKS.
+
+Q19 Application Layer Protocols
+HTTP is stateless request-response protocol for web communication.
+Client sends GET/POST requests, server responds with status
+and data.
+
+HTTPS = HTTP over TLS/SSL. TLS provides :
+- Encryption using symmetric keys exchanged via asymmetric
+cryptography.
+- Authentication via digital certificates signed by a CA.
+- Integrity via MAC ensuring data is not modified in transit.
+
+Email Protocols:
+SMTP (port 25/587) : Used to SEND emails. Push protocol.
+POP3 (port 110) : Downloads emails and deletes from server.
+Good for single device only.
+IMAP (port 143) : Emails stay on server, supports multiple
+devices and folder management. Better for modern use.
